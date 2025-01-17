@@ -6,16 +6,8 @@ $lines = file($filePath, FILE_IGNORE_NEW_LINES);
 
 $points = [];
 
-$minR = $minC = PHP_INT_MAX;
-$maxR = $maxC = PHP_INT_MIN;
-
 foreach ($lines as $line) {
     preg_match('/position=<\s*(-?\d+),\s*(-?\d+)> velocity=<\s*(-?\d+),\s*(-?\d+)>/', $line, $matches);
-
-    $minR = min($minR, $matches[2]);
-    $maxR = max($maxR, $matches[2]);
-    $minC = min($minC, $matches[1]);
-    $maxC = max($maxC, $matches[1]);
 
     $points[] = [
         "position" => [
@@ -83,7 +75,7 @@ function displayGrid($points, $minR, $maxR, $minC, $maxC, $seconds) {
 }
 
 
-for ($i = 0; $i < 5; $i++) {
+for ($i = 0; $i < 1; $i++) {
     $result = calculateMinMax($points, $i);
     displayGrid($points, $result["minR"], $result["maxR"], $result["minC"], $result["maxC"], $i);
     echo PHP_EOL;
