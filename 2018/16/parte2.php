@@ -336,4 +336,4 @@ foreach ($commands as [$opcode, $A, $B, $C]) {
     }
 }
 
-print_r($registers);
+echo $registers[0] . PHP_EOL;
