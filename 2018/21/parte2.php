@@ -1,5 +1,7 @@
 <?php
 
+// This code may take a while
+
 $filePath = "21/input.txt";
 
 $lines = file($filePath, FILE_IGNORE_NEW_LINES);
