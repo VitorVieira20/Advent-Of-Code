@@ -30,11 +30,12 @@ foreach ($instructions as $instruction) {
     }
 }
 
-print_r($registers);
 
 foreach ($instructions as $instruction) {
     executeInstruction($instruction, $registers);
 }
+
+echo max($registers) . PHP_EOL;
 
 function executeInstruction($instruction, &$registers)
 {
@@ -45,4 +46,57 @@ function executeInstruction($instruction, &$registers)
     $conditionRegister = $instruction["condition"]["register"];
     $conditionOperator = $instruction["condition"]["operator"];
     $conditionValue = $instruction["condition"]["value"];
+
+    if (verifyCondition($conditionRegister, $conditionOperator, $conditionValue, $registers)) {
+        applyOperation($register, $operation, $value, $registers);
+    }
+}
+
+function verifyCondition($conditionRegister, $conditionOperator, $conditionValue, $registers)
+{
+    switch ($conditionOperator) {
+        case '==':
+            if ($registers[$conditionRegister] === $conditionValue) {
+                return true;
+            }
+            break;
+        case '!=':
+            if ($registers[$conditionRegister] !== $conditionValue) {
+                return true;
+            }
+            break;
+        case '>':
+            if ($registers[$conditionRegister] > $conditionValue) {
+                return true;
+            }
+            break;
+        case '<':
+            if ($registers[$conditionRegister] < $conditionValue) {
+                return true;
+            }
+            break;
+        case '>=':
+            if ($registers[$conditionRegister] >= $conditionValue) {
+                return true;
+            }
+            break;
+        case '<=':
+            if ($registers[$conditionRegister] <= $conditionValue) {
+                return true;
+            }
+            break;
+    }
+
+    return false;
+}
+
+function applyOperation($register, $operation, $value, &$registers)
+{
+    switch ($operation) {
+        case 'inc':
+            $registers[$register] += $value;
+            break;
+        case 'dec':
+            $registers[$register] -= $value;
+    }
 }
