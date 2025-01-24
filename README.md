@@ -26,7 +26,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 - **Languages Used**:  
   🐘 Most challenges solved in **PHP**.  
   🐍 Some challenges solved in **Python** for variety and experimentation.  
-- **Total Stars Earned**: 🏆 **493/450**
+- **Total Stars Earned**: ⭐ **493/450**
 - **Completed Years**: 9/10 🎉
 
 ---
