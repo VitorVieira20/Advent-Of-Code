@@ -15,7 +15,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 | 2020  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2019  | 43/50 ⭐⭐⭐⭐  | ⏳ **In Progress** |
 | 2018  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
-| 2017  | 30/50 ⭐⭐⭐   | ⏳ **In Progress** |
+| 2017  | 32/50 ⭐⭐⭐   | ⏳ **In Progress** |
 | 2016  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2015  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 
@@ -26,7 +26,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 - **Languages Used**:  
   🐘 Most challenges solved in **PHP**.  
   🐍 Some challenges solved in **Python** for variety and experimentation.  
-- **Total Stars Earned**: 🏆 **473/450**
+- **Total Stars Earned**: 🏆 **475/450**
 - **Completed Years**: 8/10 🎉
 
 ---
@@ -34,7 +34,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 ## 🎯 Goals
 
 1. Finish the remaining challenges for **2019** (7 stars left).  
-2. Progress on the challenges for **2017** (20 stars left).  
+2. Progress on the challenges for **2017** (18 stars left).  
 3. Continue exploring and learning from the amazing Advent of Code puzzles. 🚀
 
 ---
