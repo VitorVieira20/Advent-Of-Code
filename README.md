@@ -16,6 +16,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 | 2019  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2018  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2017  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
+| 2017  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2016  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2015  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 
