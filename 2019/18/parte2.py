@@ -1,88 +1,128 @@
-import sys
-from collections import deque, namedtuple
-from copy import deepcopy
+import re
+import collections
 
-G = []
-for line in open("18/input.txt").readlines():
-    G.append(list(line.strip()))
+def readInput():
+	f = open("2019/18/input.txt")
+	s = f.read()
+	f.close()
+	return s
 
-R = len(G)
-C = len(G[0])
-DR = [-1, 0, 1, 0]
-DC = [0, 1, 0, -1]
-Q = deque()
-State = namedtuple('State', ['pos', 'keys', 'd'])
-all_keys = {}
-starts = []
 
-for r in range(R):
-    for c in range(C):
-        if G[r][c] == '@':
-            starts.append((r,c))
-        if 'a' <= G[r][c] <= 'z':
-            all_keys[G[r][c]] = (r,c)
-print(len(all_keys), all_keys)
-Q.append(State(starts, set(), 0))
-N = len(starts)
+def lineParse(s, f, fp):
+    m = fp.match(s)
+    if m==None:
+        raise s
+    return tuple(map(f, m.groups()))
 
-best = 1e9
-SEEN = {}
+def fileParse(inp, f=lineParse, ff=lambda x:x, fp=re.compile(r"^(.*)$")):
+    return tuple(map(lambda x:f(x, ff, fp), inp.splitlines()))
 
-while Q:
-    S = Q.popleft()
-    key = (tuple(S.pos), tuple(sorted(S.keys)))
-    if key in SEEN and S.d > SEEN[key]:
-        continue
-    SEEN[key] = S.d
 
-    if len(SEEN) % 10000 == 0:
-        print(key, S.d)
-        print(len(SEEN))
-        
-    newkeys = set(S.keys)
-    bad = False
-    for i in range(N):
-        r, c = S.pos[i]
+def loadMap(s):
+    x, y = 0, 0
+    mp = dict()
+    ps = dict()
+    for line in s:
+        for c in line[0]:
+            mp[x, y] = c
+            if 'a' <= c <= 'z':
+                ps[c] = (x, y)
+            elif c == '@':
+                ps['0'] = (x, y)
+            x += 1
+        y += 1
+        x = 0
+    return mp, ps
 
-        if not (0 <= r < R and 0 <= c < C and G[r][c] != '#'):
-            bad = True
-            break
+def loadMap4(s):
+    mp, ps = loadMap(s)
+    x, y = ps['0']
+    mp[x+1, y] = '#'
+    mp[x-1, y] = '#'
+    mp[x, y+1] = '#'
+    mp[x, y-1] = '#'
+    mp[x, y] = '#'
+    ps['0'] = (x-1, y-1)
+    ps['1'] = (x+1, y-1)
+    ps['2'] = (x-1, y+1)
+    ps['3'] = (x+1, y+1)
+    return mp, ps
 
-        if 'A' <= G[r][c] <= 'Z' and G[r][c].lower() not in S.keys:
-            bad = True
-            break
-    if bad:
-        continue
+def colorMap(mp, start):
+    positions = collections.deque()
+    col = {start: (0, set())}
+    links = {}
+    positions.append((start, 0, set()))
+    while len(positions) > 0:
+        curPos, curSteps, curLocks = positions.popleft()
+        x, y = curPos
+        for dx, dy in [(1, 0),(-1, 0),(0, 1),(0, -1)]:
+            nxtPos = (x+dx, y+dy)
+            if nxtPos in col: continue
+            c = mp.get(nxtPos, '#')
+            if c == '#': continue
+            nxtSteps = curSteps + 1
+            if c.islower():
+                links[c] = (nxtSteps, curLocks)
+            if c.isupper():
+                nxtLocks = curLocks | {c.lower()}
+            else:
+                nxtLocks = curLocks
+            col[nxtPos] = (nxtSteps, nxtLocks)
+            positions.append((nxtPos, nxtSteps, nxtLocks))
+    return links
 
-    D = {}
-    Q2 = deque()
-    for i in range(N):
-        Q2.append((S.pos[i], i, 0))
-    while Q2:
-        pos, robot, dd = Q2.popleft()
-        r, c = pos
-        if not (0 <= r < R and 0 <= c < C and G[r][c] != '#'):
-            continue
-        if 'A' <= G[r][c] <= 'Z' and G[r][c].lower() not in S.keys:
-            continue
-        if pos in D:
-            continue
-        D[pos] = (dd, robot)
-        for d3 in range(4):
-            newpos = (r+DR[d3], c+DC[d3])
-            Q2.append((newpos, robot, dd+1))
-    
-    for k in all_keys:
-        if k not in S.keys and all_keys[k] in D:
-            distance, robot = D[all_keys[k]]
-            newpos = list(S.pos)
-            newpos[robot] = all_keys[k]
-            newkeys = set(S.keys)
-            newkeys.add(k)
-            newdist = S.d + distance
-            if len(newkeys) == len(all_keys):
-                if newdist < best:
-                    best = newdist
-                    print(best)
+cache = dict()
+def solvePussle(mp, source, remaining):
+    if len(remaining) == 0:
+        return 0
+    cacheKey = source + ''.join(sorted(remaining))
+    if cacheKey in cache:
+        return cache[cacheKey]
+    minDist = 10**10
+    for target in remaining:
+        trgSteps, trgLock = mp[source][target]
+        if trgSteps >= minDist: continue
+        if not trgLock.isdisjoint(remaining): continue
+        restSteps = solvePussle(mp, target, remaining - set(target))
+        minDist = min(minDist, restSteps+trgSteps)
+    cache[cacheKey] = minDist
+    return minDist
 
-            Q.append(State(newpos, newkeys, newdist))
+cache4 = dict()
+def solvePussle4(mp, source, remaining):
+    if len(remaining) == 0:
+        return 0
+    cacheKey = source + ''.join(sorted(remaining))
+    if cacheKey in cache4:
+        return cache4[cacheKey]
+    minDist = 10**10
+    for target in remaining:
+        for sourceC in source:
+            if target in mp[sourceC]:
+                trgSteps, trgLock = mp[sourceC][target]
+                break
+        if trgSteps >= minDist: continue
+        if not trgLock.isdisjoint(remaining): continue
+        nxtSource = source.replace(sourceC, target)
+        restSteps = solvePussle4(mp, nxtSource, remaining - set(target))
+        minDist = min(minDist, restSteps+trgSteps)
+    cache4[cacheKey] = minDist
+    return minDist
+
+def solve(pinp):
+    mp, goals = loadMap4(pinp)
+    d = dict()
+    for g in goals.keys():
+        d[g] = colorMap(mp, goals[g])
+    return solvePussle4(d, '0123', (set(d['0'].keys())
+                                  | set(d['1'].keys())
+                                  | set(d['2'].keys())
+                                  | set(d['3'].keys())))
+
+if __name__ == "__main__":
+    inp = readInput()
+
+    parseInp = fileParse(inp)
+
+    print(format(solve(parseInp)))
