@@ -8,7 +8,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 
 | Year  | Stars ⭐ | Status        |
 |-------|---------|---------------|
-| 2025  | 18/24 ⭐⭐⭐ | ✅ **In Progress** |
+| 2025  | 20/24 ⭐⭐⭐⭐ | ✅ **In Progress** |
 | 2024  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2023  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2022  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
