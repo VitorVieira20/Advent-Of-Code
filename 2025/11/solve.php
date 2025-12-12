@@ -1,6 +1,6 @@
 <?php
 
-class Day10
+class Day11
 {
     private string $input = __DIR__ . '/input.txt';
     private array $devices = [];
@@ -82,6 +82,6 @@ class Day10
     }
 }
 
-$solver = new Day10();
+$solver = new Day11();
 echo $solver->solvePart1() . PHP_EOL;
 echo $solver->solvePart2() . PHP_EOL;
