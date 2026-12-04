@@ -1,0 +1,9 @@
+services:
+  aoc:
+    build: .
+    container_name: advent-of-code
+    working_dir: /aoc
+    volumes:
+      - .:/aoc
+    stdin_open: true
+    tty: true
