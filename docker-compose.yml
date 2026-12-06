@@ -3,7 +3,14 @@ services:
     build: .
     container_name: advent-of-code
     working_dir: /aoc
+    ports:
+      - "8080:8080"
     volumes:
       - .:/aoc
-    stdin_open: true
-    tty: true
+      - code-server-config:/root/.config
+      - code-server-data:/root/.local/share/code-server
+    restart: unless-stopped
+
+volumes:
+  code-server-config:
+  code-server-data:

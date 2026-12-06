@@ -7,8 +7,14 @@ RUN apt-get update && apt-get install -y \
     git \
     curl \
     nano \
+    bash \
     && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://code-server.dev/install.sh | sh
 
 WORKDIR /aoc
 
-CMD ["bash"]
+CMD ["code-server", \
+     "--bind-addr", "0.0.0.0:8080", \
+     "--auth", "password", \
+     "/aoc"]
