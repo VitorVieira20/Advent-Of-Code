@@ -8,7 +8,7 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 
 | Year  | Stars ⭐ | Status        |
 |-------|---------|---------------|
-| 2026  | 22/24 ⭐⭐⭐⭐         | ⌛ **In Progress** |
+| 2026  | 24/24 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2025  | 24/24 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2024  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
 | 2023  | 50/50 ⭐⭐⭐⭐⭐ | ✅ **Complete** |
@@ -29,8 +29,8 @@ Welcome to my [Advent of Code](https://adventofcode.com/) repository! This is wh
 - **Languages Used**:
   🐘 Most challenges solved in **PHP**.
   🐍 Some challenges solved in **Python** for variety and experimentation.
-- **Total Stars Earned**: 🏆 **546/548**
-- **Completed Years**: 11/12 🎉
+- **Total Stars Earned**: 🏆 **548/548**
+- **Completed Years**: 12/12 🎉
 
 ---
 
